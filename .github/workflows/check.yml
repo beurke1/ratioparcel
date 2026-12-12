@@ -1,0 +1,25 @@
+name: Check public release
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/check.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify public pages, application and bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin=https://ratioparcel.pages.dev
+          for path in / /privacy/ /support/ /portable.html /RatioParcel-Portable.zip /print-sizes/ /studio.png /robots.txt; do
+            curl --max-time 15 --retry 1 -fsSL "$origin$path" -o "live${path//\//_}" -w "%{http_code} $path %{size_download} bytes\n"
+          done
+          grep -q 'One artwork' live_
+          grep -q 'RatioParcel' live_privacy_
+          grep -q 'Open a support issue' live_support_
+          echo '7e099dfa96411390931b662fd6c4c4718c3898f7e8d64b9ead737a72094a81a6  live_portable.html' | sha256sum -c -
+          echo 'ddf095851ad2d0ad6e25dd19d35796d57225c1abff95a5b9365f3206f3606bbe  live_RatioParcel-Portable.zip' | sha256sum -c -
+          unzip -tq live_RatioParcel-Portable.zip
