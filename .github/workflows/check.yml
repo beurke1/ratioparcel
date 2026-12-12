@@ -14,7 +14,7 @@ jobs:
         run: |
           set -euo pipefail
           origin=https://ratioparcel.pages.dev
-          for path in / /privacy/ /support/ /portable.html /RatioParcel-Portable.zip /print-sizes/ /studio.png /robots.txt; do
+          for path in / /privacy/ /support/ /portable.html /RatioParcel-Portable.zip /RatioParcel-Mini.zip /print-sizes/ /studio.png /robots.txt; do
             curl --max-time 15 --retry 1 -fsSL "$origin$path" -o "live${path//\//_}" -w "%{http_code} $path %{size_download} bytes\n"
           done
           grep -q 'One artwork' live_
@@ -23,3 +23,8 @@ jobs:
           echo '7e099dfa96411390931b662fd6c4c4718c3898f7e8d64b9ead737a72094a81a6  live_portable.html' | sha256sum -c -
           echo 'ddf095851ad2d0ad6e25dd19d35796d57225c1abff95a5b9365f3206f3606bbe  live_RatioParcel-Portable.zip' | sha256sum -c -
           unzip -tq live_RatioParcel-Portable.zip
+          grep -q 'Get Mini for Mac' live_
+          echo '2c18ef77e5bd77bc6b37af0d93e9da730a2ba77bf16c5e210d1fe90943fc9c68  live_RatioParcel-Mini.zip' | sha256sum -c -
+          unzip -tq live_RatioParcel-Mini.zip
+          curl --max-time 45 --retry 2 -fsSL https://github.com/beurke1/ratioparcel/releases/download/v1.0.0/RatioParcel-Mini.zip -o mini-mirror.zip
+          cmp live_RatioParcel-Mini.zip mini-mirror.zip

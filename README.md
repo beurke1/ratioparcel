@@ -1,10 +1,14 @@
 # RatioParcel
 
-Prepare printable wall art in five frame ratios. The free Portable edition works offline in your desktop browser. One original becomes five JPGs and a size reference. Your image stays on your device.
+Prepare printable wall art in five frame ratios. Mini for Mac prepares five ZIPs with printing guides for one artwork. Portable runs offline in a desktop browser and exports five JPGs and a size reference. Your image stays on your device.
 
-**[Get the free edition](https://github.com/beurke1/ratioparcel/releases/latest/download/RatioParcel-Portable.zip)** · [Example of a three-print set](https://github.com/beurke1/ratioparcel/releases/latest/download/Riviera-example.zip) · [Product and support](https://ratioparcel.pages.dev/)
+**[Download Mini for Mac](https://github.com/beurke1/ratioparcel/releases/latest/download/RatioParcel-Mini.zip)** · **[Download Portable](https://github.com/beurke1/ratioparcel/releases/latest/download/RatioParcel-Portable.zip)** · [Example of a three-print set](https://github.com/beurke1/ratioparcel/releases/latest/download/Riviera-example.zip) · [Product and support](https://ratioparcel.pages.dev/)
 
-## Start with one print
+## Mini for Mac
+
+Unzip RatioParcel-Mini.zip and move RatioParcel Mini to Applications. Requires macOS 14 or later on an Intel or Apple silicon Mac. The app is developer-signed and Apple-notarized. Try the sample, then open your artwork, adjust the framing and enter an optional shop name. Export and unzip the result. Upload the five ZIPs inside Upload separately. Keep the listing text for yourself.
+
+## Portable
 
 1. Unzip RatioParcel Portable, then open RatioParcel.html.
 2. Choose your JPEG, PNG or WebP. Review all five crops. Add white borders if you need to keep the entire image.
