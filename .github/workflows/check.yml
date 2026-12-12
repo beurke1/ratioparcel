@@ -20,6 +20,10 @@ jobs:
           grep -q 'One artwork' live_
           grep -q 'href="/store"' live_
           status=$(curl --max-time 15 --retry 1 -sS "$origin/store" -D store.headers -o store.html -w '%{http_code}')
+          echo "Store availability returned $status"
+          wc -c store.html
+          grep -Eio '<(h1|title)>[^<]{1,105}' store.html || true
+          grep -i '^location:' store.headers || true
           if [ "$status" = 302 ]; then
             grep -Fiq 'location: https://apps.apple.com/app/id6846267948' store.headers
             echo "App Store redirect verified"
