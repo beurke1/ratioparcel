@@ -23,7 +23,7 @@ jobs:
           echo "Store availability returned $status"
           wc -c store.html
           grep -Eio '<(h1|title)>[^<]{1,105}' store.html || true
-          grep -i '^location:' store.headers || true
+          grep -Ei '^(location|x-store-check):' store.headers || true
           if [ "$status" = 302 ]; then
             grep -Fiq 'location: https://apps.apple.com/app/id6846267948' store.headers
             echo "App Store redirect verified"
