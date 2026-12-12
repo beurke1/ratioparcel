@@ -18,6 +18,17 @@ jobs:
             curl --max-time 15 --retry 1 -fsSL "$origin$path" -o "live${path//\//_}" -w "%{http_code} $path %{size_download} bytes\n"
           done
           grep -q 'One artwork' live_
+          grep -q 'href="/store"' live_
+          status=$(curl --max-time 15 --retry 1 -sS "$origin/store" -D store.headers -o store.html -w '%{http_code}')
+          if [ "$status" = 302 ]; then
+            grep -Fiq 'location: https://apps.apple.com/app/id6846267948' store.headers
+            echo "App Store redirect verified"
+          else
+            test "$status" = 200
+            grep -q 'isn’t listed yet' store.html
+            grep -q 'apps.apple.com/app/id6846267948' store.html
+            echo "Pre-release availability page verified"
+          fi
           grep -q 'RatioParcel' live_privacy_
           grep -q 'Open a support issue' live_support_
           echo '7e099dfa96411390931b662fd6c4c4718c3898f7e8d64b9ead737a72094a81a6  live_portable.html' | sha256sum -c -
